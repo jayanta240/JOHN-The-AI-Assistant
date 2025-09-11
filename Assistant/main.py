@@ -1,19 +1,16 @@
 import speech_recognition as sr
 import webbrowser
-import musicLibary
 import google.generativeai as genai
 from gtts import gTTS
 import pygame
 import os
 import datetime
 import io
-from youtubesearchpython import VideosSearch # Import the new library
+from youtubesearchpython import VideosSearch 
 
-# Configure the Gemini API key
 genai.configure(api_key="AIzaSyAjAIolIop3z9s1LqK33Uu-sZVQKWghehs")
 
 def speak(text):
-    # (Same speak function as before)
     try:
         tts = gTTS(text)
         audio_stream = io.BytesIO()
@@ -34,7 +31,6 @@ def speak(text):
         print(f"Error in speak function: {e}")
 
 def aiProcess(command):
-    # (Same aiProcess function as before)
     try:
         model = genai.GenerativeModel('gemini-2.5-flash')
         response = model.generate_content(command)
@@ -45,8 +41,7 @@ def aiProcess(command):
 
 def processCommand(c):
     c = c.lower()
-    
-    # Check for simple, fast tasks first
+
     if "what is the date" in c:
         today = datetime.date.today()
         speak(f"Today's date is {today.strftime('%B %d, %Y')}")
@@ -56,7 +51,6 @@ def processCommand(c):
     elif "hello" in c:
         speak("Hello there! How can I help you?")
 
-    # Handle hard-coded commands
     elif "open google" in c:
         speak("Opening Google.")
         webbrowser.open("https://google.com")
@@ -69,18 +63,17 @@ def processCommand(c):
     elif "open linkedin" in c:
         speak("Opening LinkedIn.")
         webbrowser.open("https://linkedin.com")
-    
-    # **UPDATED MUSIC PLAYBACK LOGIC**
+
     elif c.startswith("play "):
         song_title = c.split(" ", 1)[1]
         search_query = f"{song_title} official music video"
         speak(f"Searching YouTube for {song_title}.")
         try:
-                # Use the VideosSearch class to find the video
+                
                 videos_search = VideosSearch(search_query, limit = 1)
                 result = videos_search.result()
                 
-                # Extract the URL from the search result
+                
                 if result['result']:
                     video_url = result['result'][0]['link']
                     webbrowser.open(video_url)
@@ -88,8 +81,7 @@ def processCommand(c):
                     speak(f"Sorry, I couldn't find any videos for {song_title} on YouTube.")
         except Exception as e:
                 speak(f"An error occurred while searching YouTube: {e}")
-                
-    # Fallback to AI for all other commands
+
     else:
         speak("Searching for an answer.")
         output = aiProcess(c)
