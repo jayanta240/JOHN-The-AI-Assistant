@@ -1,10 +1,13 @@
 import speech_recognition as sr
 import webbrowser
 import musicLibary
-from openai import OpenAI
+import google.generativeai as genai  # Correct import
 from gtts import gTTS
 import pygame
 import os
+
+# Configure the API key once at the start
+genai.configure(api_key="AIzaSyAjAIolIop3z9s1LqK33Uu-sZVQKWghehs") 
 
 def speak(text):
     tts = gTTS(text)
@@ -20,20 +23,9 @@ def speak(text):
     os.remove("temp.mp3") 
 
 def aiProcess(command):
-    client = OpenAI(
-        api_key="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",
-        base_url="https://api.groq.com/openai/v1"
-    )
-
-    completion = client.chat.completions.create(
-        model="llama3-8b-8192",  
-        messages=[
-            {"role": "system", "content": "You are a virtual assistant named john skilled in general tasks like Alexa and Google Cloud. Give short responses please"},
-            {"role": "user", "content": command}
-        ]
-    )
-
-    return completion.choices[0].message.content
+    model = genai.GenerativeModel('gemini-2.5-flash')  # Use the correct model name
+    response = model.generate_content(command)
+    return response.text  # Return the text from the response
 
 def processCommand(c):
     if "open google" in c.lower():
@@ -52,7 +44,6 @@ def processCommand(c):
         output = aiProcess(c)
         speak(output) 
 
-
 if __name__ == "__main__":
     speak("Initializing john....")
     while True:
@@ -69,9 +60,6 @@ if __name__ == "__main__":
                     print("john Active...")
                     audio = r.listen(source)
                     command = r.recognize_google(audio)
-
                     processCommand(command)
-
-
         except Exception as e:
             print("Error; {0}".format(e))
