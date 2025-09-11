@@ -3,8 +3,6 @@ import webbrowser
 import google.generativeai as genai
 from gtts import gTTS
 import pygame
-import os
-import datetime
 import io
 from youtubesearchpython import VideosSearch 
 
