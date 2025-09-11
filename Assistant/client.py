@@ -1,15 +1,9 @@
-from openai import OpenAI
+import google.generativeai as genai
 
-client = OpenAI(
-    api_key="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",
-    base_url="https://api.groq.com/openai/v1"
-)
+genai.configure(api_key="AIzaSyAjAIolIop3z9s1LqK33Uu-sZVQKWghehs")
 
-completion = client.chat.completions.create(
-    model="meta-llama/llama-4-scout-17b-16e-instruct",
-    messages=[
-        {"role": "user", "content": "Explain the importance of fast language models"}
-    ]
-)
+model = genai.GenerativeModel('gemini-2.5-flash')
 
-print(completion.choices[0].message.content)
+response = model.generate_content("You are a virtual assistant named john skilled in general tasks like Alexa and Google Cloud. Give short responses please")
+
+print(response.text)
