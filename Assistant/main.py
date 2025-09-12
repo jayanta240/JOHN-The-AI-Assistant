@@ -63,23 +63,25 @@ def processCommand(c):
         speak("Opening LinkedIn.")
         webbrowser.open("https://linkedin.com")
 
-    elif c.startswith("play "):
-        song_title = c.split(" ", 1)[1]
-        search_query = f"{song_title} official music video"
-        speak(f"Searching YouTube for {song_title}.")
+    elif c.startswith("play ") or c.startswith("playing "):
         try:
-                
-                videos_search = VideosSearch(search_query, limit = 1)
-                result = videos_search.result()
-                
-                
-                if result['result']:
-                    video_url = result['result'][0]['link']
-                    webbrowser.open(video_url)
-                else:
-                    speak(f"Sorry, I couldn't find any videos for {song_title} on YouTube.")
+            song_title = c.split(" ", 1)[1]
+            search_query = f"{song_title} official music video"
+            speak(f"Searching YouTube for {song_title}.")
+            
+            videos_search = VideosSearch(search_query, limit=1)
+            result = videos_search.result()
+
+            if result['result']:
+                video_url = result['result'][0]['link']
+                webbrowser.open(video_url)
+            else:
+                speak(f"Sorry, I couldn't find any videos for {song_title} on YouTube.")
+        except IndexError:
+            speak("Sorry, I didn't catch the name of the song.")
         except Exception as e:
-                speak(f"An error occurred while searching YouTube: {e}")
+            speak(f"An error occurred while searching YouTube: {e}")
+            print(f"Error: {e}")
 
     else:
         speak("Searching for an answer.")
