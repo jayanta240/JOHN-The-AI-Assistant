@@ -87,7 +87,7 @@ def processCommand(c):
         speak(output)
 
 if __name__ == "__main__":
-    speak("Initializing John...")
+    speak("Initializing Max...")
     while True:
         r = sr.Recognizer()
         print("Listening for 'hello'...")
@@ -98,7 +98,7 @@ if __name__ == "__main__":
             
             if word.lower() == "hello":
                 speak("Yes?")
-                print("John is active. Listening for command...")
+                print("Max is active. Listening for command...")
                 with sr.Microphone() as source:
                     audio = r.listen(source)
                     command = r.recognize_google(audio)
